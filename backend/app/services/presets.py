@@ -38,7 +38,8 @@ MODEL_FOR_PROVIDER: dict[str, str] = {
     "gemini": "gemini-3-pro-image-preview",
 }
 
-_BRAND_NAME_NON_ALNUM = re.compile(r"[^a-z0-9]+")
+# Arabic block stays so an Arabic brand name is not replaced by "brand".
+_BRAND_NAME_NON_ALNUM = re.compile(r"[^a-z0-9\u0600-\u06ff]+")
 
 
 def sanitize_brand_name(raw: str) -> str:
