@@ -44,6 +44,18 @@ def test_sanitize_brand_name_non_ascii_fallback():
     assert sanitize_brand_name("日本語") == "brand"
 
 
+def test_sanitize_brand_name_keeps_arabic_letters():
+    assert sanitize_brand_name("بصائر") == "بصائر"
+    assert sanitize_brand_name("شركة النور!") == "شركة-النور"
+    assert sanitize_brand_name("بصائر AI") == "بصائر-ai"
+
+
+def test_build_download_filename_keeps_arabic_brand_name():
+    dt = datetime(2026, 4, 11, 14, 30, 52, tzinfo=timezone.utc)
+    result = build_download_filename("بصائر", "instagram_post", dt)
+    assert result == "بصائر-instagram_post-20260411-143052.png"
+
+
 def test_sanitize_brand_name_only_punctuation_fallback():
     assert sanitize_brand_name("!!!---...") == "brand"
 
